@@ -53,6 +53,7 @@ const canSend = computed(
  */
 function normalizeMessage(raw) {
   const author =
+    (typeof raw.user === 'string' && raw.user) ||
     raw.username ||
     raw.user?.username ||
     raw.author?.username ||
@@ -60,7 +61,7 @@ function normalizeMessage(raw) {
     raw.from ||
     'Anonyme';
 
-  const timestamp = raw.createdAt || raw.timestamp || raw.date || Date.now();
+  const timestamp = raw.time || raw.createdAt || raw.timestamp || raw.date || Date.now();
 
   return {
     id: raw._id || raw.id || `${timestamp}-${Math.random().toString(36).slice(2)}`,

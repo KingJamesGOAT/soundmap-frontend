@@ -179,6 +179,7 @@ function handleFiltersUpdate(nextFilters) {
 }
 
 function handlePageUpdate(nextPage) {
+  if (nextPage === page.value) return;
   page.value = nextPage;
   loadMusics();
 }
